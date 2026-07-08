@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;background:#f5f5f5;">
+  <div>
+    <div id="g_id_onload"
+         data-client_id="545980181794-kcei3fa41gfdgarrbvkrbedqj95ajn59.apps.googleusercontent.com"
+         data-callback="handleCredentialResponse"
+         data-ux_mode="popup">
+    </div>
+    <div class="g_id_signin" data-type="standard"></div>
+  </div>
+
+  <script>
+    function handleCredentialResponse(response) {
+      if (window.opener) {
+        window.opener.postMessage({ type: 'google-login', credential: response.credential }, '*');
+      }
+      document.body.innerHTML = '<p style="font-family:sans-serif;">Login successful — aap ye tab band kar sakte hain.</p>';
+      setTimeout(function () { window.close(); }, 800);
+    }
+  </script>
+</body>
+</html>
